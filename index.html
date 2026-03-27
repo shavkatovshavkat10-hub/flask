@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask Vazifalar Menejeri</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <h2 class="text-center mb-4">Mening Vazifalarim</h2>
+                
+                <form action="/add" method="POST" class="input-group mb-3">
+                    <input type="text" name="task" class="form-control" placeholder="Yangi vazifa kiriting..." required>
+                    <button class="btn btn-primary" type="submit">Qo'shish</button>
+                </form>
+
+                <ul class="list-group">
+                    {% for task in tasks %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        {{ task }}
+                        <a href="/delete/{{ loop.index0 }}" class="btn btn-danger btn-sm">O'chirish</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+                
+                {% if not tasks %}
+                <p class="text-center mt-3 text-muted">Hozircha vazifalar yo'q.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>
